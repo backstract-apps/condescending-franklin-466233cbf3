@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: condescending-franklin-466233cbf3-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-fa45bc-coll-1dec08d1b384471a82a1b1631be2949c/ # e.g. /infallible-naveen-... condescending-franklin-466233cbf3/
+  scaleTargetRef:
+    name: condescending-franklin-466233cbf3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: condescending-franklin-466233cbf3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
